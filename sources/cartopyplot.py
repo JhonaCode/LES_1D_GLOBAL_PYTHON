@@ -443,8 +443,14 @@ def cartopy_plot(data,varname=None,date_str=[],lats=[],lons=[],lev=[],vmulti=[],
     except:
         var=longitude_lon(var)
 
+    #print(var.longitude.values)
+    #print(var.longitude.values)
+
+    
     #Axis definitions
     ax,levels,latitude,longitude=axis_def(ax,var,bcolor,lats,lat,lons,lon)
+
+    #exit()
 
 
     filled=ax.contourf(longitude, latitude, var[:,:], levels=levels,
@@ -471,6 +477,8 @@ def cartopy_plot(data,varname=None,date_str=[],lats=[],lons=[],lev=[],vmulti=[],
 
     #for txt in labels:
     #    txt.set_fontweight('bold')
+
+    #exit()
 
 
     if cbar: 
@@ -514,13 +522,17 @@ def cartopy_plot(data,varname=None,date_str=[],lats=[],lons=[],lev=[],vmulti=[],
 
         ax.set_title("%s"%(plon),fontsize=fontsize,fontweight="bold")
 
+    name='testes'
+
     if figname:
         fign=figname
     else:
         if lev:
-            fign='contour_%s_%s_%s_%s'%(data.name.values,varname,date_str,lev)
+            #fign='contour_%s_%s_%s_%s'%(data.name.values,varname,date_str,lev)
+            fign='contour_%s_%s_%s_%s'%(name,varname,date_str,lev)
         else:
-            fign='contour_%s_%s_%s'%(data.name.values,varname,date_str)
+            #fign='contour_%s_%s_%s'%(data.name.values,varname,date_str)
+            fign='contour_%s_%s_%s'%(name,varname,date_str)
 
     if save:
 
@@ -1129,6 +1141,8 @@ def axis_def(ax,var,bcolor,lats,lat,lons,lon,fontsize=6):
             longitude=lons
         except:
             longitude=var.longitude
+    else:
+        longitude =var.longitude
 
 
     if bcolor:
@@ -1136,11 +1150,14 @@ def axis_def(ax,var,bcolor,lats,lat,lons,lon,fontsize=6):
         b2=bcolor[1]
         bn=bcolor[2]
     else: 
-        b1=np.min(var[:])
-        b2=np.max(var[:])
+        b1=np.min(var[:].values)
+        b2=np.max(var[:].values)
         bn=5
 
+    #print(b1,b2,bn)
+
     levels= np.linspace(b1,b2,bn,endpoint=True)
+
 
     #levels = np.arange(b1,b2,bn)
 
@@ -1152,8 +1169,8 @@ def axis_def(ax,var,bcolor,lats,lat,lons,lon,fontsize=6):
         
     else:
 
-        maxlat= np.max(var.latitude)
-        minlat= np.min(var.latitude)
+        maxlat= np.max(var.latitude).values
+        minlat= np.min(var.latitude).values
         levels_lat= np.linspace(minlat,maxlat,5,endpoint=True)
 
     if(lon):
@@ -1165,8 +1182,8 @@ def axis_def(ax,var,bcolor,lats,lat,lons,lon,fontsize=6):
         levels_lon= np.linspace(minlon,maxlon,nlon,endpoint=True)
 
     else:
-        maxlon= max(var.longitude)
-        minlon= min(var.longitude)
+        maxlon= max(var.longitude).values
+        minlon= min(var.longitude).values
         levels_lon= np.linspace(minlon,maxlon,5,endpoint=True)
 
     #ax.set_xlim([minlon, maxlon])
